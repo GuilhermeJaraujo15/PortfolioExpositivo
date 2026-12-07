@@ -14,20 +14,33 @@ const semesterProjects = [
     description: "A aplicação permite gerar métricas, filtrar dados por destino, consultar informações de vendas e visualizar gráficos gerados dinamicamente.",
     technologies: ["Python • Flask • Pandas • NumPy • Matplotlib • Seaborn • MySQL"],
     url: "https://github.com/GuilhermeJaraujo15/Data_Analysis_With_Python",
-    linkLabel: "Acessar projeto",
+    linkLabel: "Acessar Projeto",
   },
   {
     name: "Dashboards utilizando Business Intelligence",
     description: "Neste projeto, desenvolvi diversos dashboards com propósito de gerar insights para tomada de decisão no âmbito empresarial, utilizando do Power BI para análise de dados e visualização de informações advindas de diversas fontes, de maneira limpa e com foco profissional.",
     technologies: ["Power BI • Excel • Google Analytics • CSV"],
-    url: "https://drive.google.com/file/d/1SAR4fGWIIRNRaIT6ARZWzK8KrZbSkSWl/view?usp=sharing",
-    linkLabel: "Vídeo demonstrativo",
+    links: [
+      {
+        url: "https://drive.google.com/file/d/1SAR4fGWIIRNRaIT6ARZWzK8KrZbSkSWl/view?usp=sharing",
+        label: "Vídeo Demonstrativo",
+      },
+    ],
   },
   {
     name: "Plataforma Completa para Entidade de Ensino Superior - Instituto Socrático (Disponível em breve)",
     description: "Esta plataforma está sendo desenvolvida para atender às necessidades de uma entidade de ensino superior, oferecendo funcionalidades como gestão acadêmica, comunicação entre alunos e professores, análise de desempenho, acompanhamento de atividades, gerenciamento financeiro e muito mais, em um único lugar.",
     technologies: [],
-    showLink: false,
+    links: [
+      {
+        url: "https://github.com/takathecode/colegio-socratico",
+        label: "Acessar Repositório",
+      },
+      {
+        url: "https://drive.google.com/file/d/1qADdYe5EZTBDlm5XzpKpWJEexqIKR_Y7/view?usp=sharing",
+        label: "Vídeo Lúdico do Sistema",
+      },
+    ],
   },
 ];
 
@@ -89,25 +102,31 @@ for (const project of semesterProjects) {
   article.append(title, description, technologies);
 
   if (project.showLink !== false) {
-    const linkLabel = project.linkLabel || "Acessar projeto";
-    const link = document.createElement("a");
-    link.className = "semester-project-link";
-    link.textContent = linkLabel;
+    const links = project.links || [
+      { url: project.url, label: project.linkLabel || "Acessar projeto" },
+    ];
 
-    if (project.url) {
-      link.href = project.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", `${linkLabel}: ${project.name} (abre em nova aba)`);
-    } else {
-      link.href = "#";
-      link.setAttribute("aria-label", `${linkLabel}: ${project.name}`);
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-      });
+    for (const projectLink of links) {
+      const linkLabel = projectLink.label;
+      const link = document.createElement("a");
+      link.className = "semester-project-link";
+      link.textContent = linkLabel;
+
+      if (projectLink.url) {
+        link.href = projectLink.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `${linkLabel}: ${project.name} (abre em nova aba)`);
+      } else {
+        link.href = "#";
+        link.setAttribute("aria-label", `${linkLabel}: ${project.name}`);
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+        });
+      }
+
+      article.append(link);
     }
-
-    article.append(link);
   }
 
   semesterProjectList.append(article);
