@@ -37,7 +37,7 @@ const semesterProjects = [
         label: "Acessar Repositório",
       },
       {
-        url: "https://drive.google.com/file/d/1qADdYe5EZTBDlm5XzpKpWJEexqIKR_Y7/view?usp=sharing",
+        url: "https://drive.google.com/file/d/1TnxmN9t6b1vLL5BbuKjCOqV9ub71zKoz/view?usp=sharing",
         label: "Vídeo Lúdico do Sistema",
       },
     ],
