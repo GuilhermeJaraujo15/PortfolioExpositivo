@@ -1362,6 +1362,28 @@ footer {
   padding: 15px;
 }
 
+/* Retorno ao início da página, entre os ícones de protótipo */
+footer .footer-top {
+  height: 44px;
+  margin-top: 0.5rem;
+}
+
+footer .footer-top:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  footer .footer-top {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Ícones do footer ajustáveis */
 .footer-icon {
   position: relative;
@@ -1602,6 +1624,8 @@ footer {
 
 .tech-email-icon {
   display: inline-block;
+  padding: 0;
+  border: 0;
   background: rgba(255, 255, 255, 0.1);
   width: 40px;
   height: 40px;
@@ -1612,6 +1636,11 @@ footer {
   cursor: pointer;
   transition: all 0.3s ease;
   margin: 5px;
+}
+
+.tech-email-icon:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
 }
 
 .tech-email-icon:hover {
@@ -1659,8 +1688,9 @@ footer {
   font-size: 0.8rem;
   color: #00ffae;
   margin-top: 0.5rem;
+  /* Reserva a linha do aviso para o cartão não mudar de altura */
+  min-height: 1.6em;
   text-align: center;
-  transition: opacity 0.3s ease;
 }
 
 .hidden {

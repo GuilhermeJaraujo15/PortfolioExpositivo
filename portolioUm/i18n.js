@@ -28,6 +28,8 @@
         resumeTitle: "Baixar currículo em PDF",
       },
       nav: {
+        back: "← Voltar",
+        backAria: "Voltar para seleção de semestres",
         about: "Sobre Mim",
         projects: "Projetos",
         courses: "Cursos Realizados",
@@ -87,7 +89,7 @@
       },
       nextSteps: {
         title: "Próximos Passos",
-        subtitle: "Metas para os Próximo Semestres",
+        subtitle: "Metas para os Próximos Semestres",
         goals: [
           "Aprofundar conhecimentos em back-end (javascript, python...);",
           "Estudar bancos de dados relacionais (MySQL, PostgreSQL);",
@@ -97,6 +99,7 @@
       },
       footer: {
         title: "Portfólio do 1º Semestre - Desenvolvimento de Sistemas",
+        backToTop: "Voltar ao início",
         emailCopied: "E-mail copiado!",
         copyEmail: "Copiar e-mail",
         openLow: "Abrir protótipo de baixa fidelidade",
@@ -169,6 +172,8 @@
         resumeTitle: "Download resume as PDF",
       },
       nav: {
+        back: "← Back",
+        backAria: "Back to semester selection",
         about: "About Me",
         projects: "Projects",
         courses: "Courses",
@@ -238,6 +243,7 @@
       },
       footer: {
         title: "1st Semester Portfolio - Systems Development",
+        backToTop: "Back to top",
         emailCopied: "Email copied!",
         copyEmail: "Copy email",
         openLow: "Open low-fidelity prototype",

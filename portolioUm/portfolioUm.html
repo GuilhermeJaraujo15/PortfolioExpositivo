@@ -28,7 +28,7 @@
   <body>
     <div class="main-background" aria-hidden="true"></div>
 
-    <header>
+    <header id="inicio">
       <div class="header-bg" aria-hidden="true"></div>
 
       <div class="header-top-bar">
@@ -36,6 +36,8 @@
           href="../introducao.html"
           class="back-button"
           aria-label="Voltar para seleção de semestres"
+          data-i18n="nav.back"
+          data-i18n-aria="nav.backAria"
           >← Voltar</a
         >
 
@@ -694,7 +696,7 @@
             style="color: var(--destaque); margin-bottom: 1rem"
             data-i18n="nextSteps.subtitle"
           >
-            Metas para os Próximo Semestres
+            Metas para os Próximos Semestres
           </h3>
           <ol style="padding-left: 1.5rem">
             <li>
@@ -719,28 +721,27 @@
 
       <div class="tech-email-card">
         <div class="tech-email-content">
-          <div
+          <button
             class="tech-email-icon"
-            onclick="toggleEmail()"
+            id="copyEmail"
+            type="button"
             aria-label="Copiar e-mail"
-            role="button"
-            tabindex="0"
+            data-i18n-aria="footer.copyEmail"
           >
             <i class="fas fa-envelope" aria-hidden="true"></i>
-          </div>
+          </button>
           <div
             class="tech-email-display"
             id="techEmailDisplay"
-            data-email="guilherme.j.araujo7@aluno.senai.br"
+            title="Copiar e-mail"
+            data-i18n-title="footer.copyEmail"
           >
             <span>guilherme.j.araujo7@aluno.senai.br</span>
           </div>
-          <div
-            id="copyMsg"
-            class="copy-msg hidden"
-            data-i18n="footer.emailCopied"
-          >
-            E-mail copiado!
+          <div class="copy-msg" role="status">
+            <span id="copyMsg" data-i18n="footer.emailCopied" hidden
+              >E-mail copiado!</span
+            >
           </div>
         </div>
 
@@ -759,6 +760,12 @@
           ></a>
         </div>
       </div>
+
+      <a href="#inicio" class="back-button footer-top">
+        <span aria-hidden="true">↑</span>
+        <span data-i18n="footer.backToTop">Voltar ao início</span>
+      </a>
+
       <div class="footer-icon footer-icon-left">
         <i
           class="fas fa-file-alt"
@@ -840,19 +847,6 @@
     </footer>
 
     <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const gif = document.querySelector("#gifContainer img");
-
-        // Forçar verificação após 3 segundos
-        setTimeout(() => {
-          if (!gif.complete || gif.naturalWidth === 0) {
-            document.getElementById("gifContainer").classList.remove("active");
-          }
-        }, 3000);
-      });
-    </script>
-
-    <script>
       const cards = document.querySelectorAll(".timeline-card");
 
       const observer = new IntersectionObserver(
@@ -919,56 +913,6 @@
     </script>
 
     <script>
-      // Função para mostrar/esconder o e-mail
-      function toggleEmail() {
-        const emailDisplay = document.getElementById("techEmailDisplay");
-        const copiedMsg = document.getElementById("techEmailCopied");
-
-        emailDisplay.classList.toggle("hidden");
-        copiedMsg.classList.add("hidden");
-      }
-
-      // Função para copiar o e-mail
-      document
-        .getElementById("techEmailDisplay")
-        .addEventListener("click", function () {
-          const emailText = this.textContent
-            .trim()
-            .replace("Clique para copiar", "");
-          const copiedMsg = document.getElementById("techEmailCopied");
-
-          navigator.clipboard
-            .writeText(emailText)
-            .then(() => {
-              copiedMsg.classList.remove("hidden");
-              setTimeout(() => {
-                copiedMsg.classList.add("hidden");
-              }, 2000);
-            })
-            .catch((err) => {
-              console.error("Erro ao copiar:", err);
-              // Fallback para navegadores antigos
-              const textarea = document.createElement("textarea");
-              textarea.value = emailText;
-              document.body.appendChild(textarea);
-              textarea.select();
-              document.execCommand("copy");
-              document.body.removeChild(textarea);
-              copiedMsg.classList.remove("hidden");
-              setTimeout(() => {
-                copiedMsg.classList.add("hidden");
-              }, 2000);
-            });
-        });
-
-      // Suas funções existentes (mantidas para compatibilidade)
-      function toggleLabel(type) {
-        const label = document.getElementById(`label-${type}`);
-        label.classList.toggle("hidden");
-      }
-    </script>
-
-    <script>
       // Função para alternar entre protótipos
       function togglePrototype(type) {
         const allCards = document.querySelectorAll(".prototype-card");
@@ -993,94 +937,55 @@
           card.classList.add("hidden");
         });
       }
-
-      // Mantém as funções existentes do e-mail
-      function toggleEmail() {
-        const emailDisplay = document.getElementById("techEmailDisplay");
-        const copiedMsg = document.getElementById("techEmailCopied");
-
-        emailDisplay.classList.toggle("hidden");
-        copiedMsg.classList.add("hidden");
-      }
-
-      document
-        .getElementById("techEmailDisplay")
-        .addEventListener("click", function () {
-          const emailText = this.textContent
-            .trim()
-            .replace("Clique para copiar", "");
-          const copiedMsg = document.getElementById("techEmailCopied");
-
-          navigator.clipboard
-            .writeText(emailText)
-            .then(() => {
-              copiedMsg.classList.remove("hidden");
-              setTimeout(() => {
-                copiedMsg.classList.add("hidden");
-              }, 2000);
-            })
-            .catch((err) => {
-              console.error("Erro ao copiar:", err);
-              // Fallback para navegadores antigos
-              const textarea = document.createElement("textarea");
-              textarea.value = emailText;
-              document.body.appendChild(textarea);
-              textarea.select();
-              document.execCommand("copy");
-              document.body.removeChild(textarea);
-              copiedMsg.classList.remove("hidden");
-              setTimeout(() => {
-                copiedMsg.classList.add("hidden");
-              }, 2000);
-            });
-        });
     </script>
 
     <script>
-      // Versão melhorada do seu script
-      document.addEventListener("DOMContentLoaded", () => {
-        const emailElement = document.querySelector(".tech-email-display");
+      // Copia o e-mail pelo envelope ou pelo próprio endereço
+      (function () {
+        const address = document.querySelector("#techEmailDisplay span");
         const copyMsg = document.getElementById("copyMsg");
+        let hideTimer;
 
-        if (emailElement) {
-          emailElement.addEventListener("click", async () => {
-            const email = emailElement.getAttribute("data-email");
-
-            try {
-              await navigator.clipboard.writeText(email);
-              showFeedback();
-            } catch (err) {
-              fallbackCopy(email);
-            }
-          });
+        function selectAddress() {
+          const range = document.createRange();
+          range.selectNodeContents(address);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          return selection;
         }
 
-        function showFeedback() {
-          copyMsg.classList.remove("hidden");
-          copyMsg.setAttribute("aria-live", "polite");
-          setTimeout(() => {
-            copyMsg.classList.add("hidden");
-            copyMsg.removeAttribute("aria-live");
-          }, 2000);
+        // Para navegadores sem a Clipboard API. Se falhar, o endereço fica
+        // selecionado para a pessoa copiar manualmente.
+        function fallbackCopy() {
+          const selection = selectAddress();
+          const copied = document.execCommand("copy");
+          if (copied) selection.removeAllRanges();
+          return copied;
         }
 
-        function fallbackCopy(text) {
-          const textarea = document.createElement("textarea");
-          textarea.value = text;
-          textarea.style.position = "fixed";
-          document.body.appendChild(textarea);
-          textarea.select();
-
+        async function copyEmail() {
+          let copied = true;
           try {
-            document.execCommand("copy");
-            showFeedback();
-          } catch (err) {
-            console.error("Falha ao copiar:", err);
-          } finally {
-            document.body.removeChild(textarea);
+            await navigator.clipboard.writeText(address.textContent.trim());
+          } catch {
+            copied = fallbackCopy();
+          }
+
+          clearTimeout(hideTimer);
+          copyMsg.hidden = !copied;
+          if (copied) {
+            hideTimer = setTimeout(() => {
+              copyMsg.hidden = true;
+            }, 2500);
           }
         }
-      });
+
+        document.getElementById("copyEmail").addEventListener("click", copyEmail);
+        document
+          .getElementById("techEmailDisplay")
+          .addEventListener("click", copyEmail);
+      })();
     </script>
 
     <script>
