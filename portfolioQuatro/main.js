@@ -18,7 +18,7 @@ const semesterProjects = [
   },
   {
     name: "Dashboards utilizando Business Intelligence",
-    description: "Neste projeto, desenvolvi diversos dashboards com propósito de gerar insights para tomada de decisão no âmbito empresarial, utilizando do Power BI para análise de dados e visualização de informações advindas de diversas fontes, de maneira limpa e com foco profissional.",
+    description: "Neste projeto, desenvolvi diversos dashboards para gerar insights que apoiam a tomada de decisão nas empresas. Usei o Power BI para analisar dados de várias fontes e apresentá-los de forma limpa e profissional.",
     technologies: ["Power BI • Excel • Google Analytics • CSV"],
     links: [
       {
