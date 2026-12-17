@@ -28,9 +28,9 @@ const semesterProjects = [
     ],
   },
   {
-    name: "Plataforma Completa para Entidade de Ensino Superior - Instituto Socrático (Disponível em breve)",
-    description: "Esta plataforma está sendo desenvolvida para atender às necessidades de uma entidade de ensino superior, oferecendo funcionalidades como gestão acadêmica, comunicação entre alunos e professores, análise de desempenho, acompanhamento de atividades, gerenciamento financeiro e muito mais, em um único lugar.",
-    technologies: [],
+    name: "Instituto Socrático - Plataforma de Gestão Acadêmica",
+    description: "Projeto final do curso, desenvolvido em grupo. Reúne alunos, professores, coordenação e secretaria em um só portal, com notas, frequência, mensagens e relatórios, além de chamada por reconhecimento facial e previsão de risco de evasão com machine learning.",
+    technologies: ["Python • Django • PostgreSQL • scikit-learn • OpenCV • Celery • Tailwind CSS"],
     links: [
       {
         url: "https://github.com/takathecode/colegio-socratico",
