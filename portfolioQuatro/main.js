@@ -179,20 +179,46 @@ if (shouldAnimate) {
 }
 
 const journey = document.querySelector(".journey");
+const journeySticky = document.querySelector(".journey-sticky");
+const journeyTop = document.querySelector(".journey-top");
 const track = document.querySelector("#track");
+const panels = [...track.querySelectorAll(".panel")];
 const progress = document.querySelector(".journey-progress span");
-const wideFinePointer = window.matchMedia("(min-width: 1001px) and (min-height: 760px) and (pointer: fine)");
-const finePointer = window.matchMedia("(pointer: fine)");
+// Telas médias e grandes com mouse/trackpad. Celulares ficam na vertical e
+// tablets usam o deslize horizontal nativo (ver styles.css).
+const horizontalLayout = window.matchMedia("(min-width: 701px) and (pointer: fine)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let frame = 0;
 let travel = 0;
+let panelWidth = 0;
+// Para cada painel: onde ele começa na rolagem e quanto excede a altura da tela.
+let stops = [];
 
+const isHorizontal = () =>
+  document.documentElement.classList.contains("js-horizontal");
+
+// A rolagem vertical nativa da página move os painéis na horizontal. Se um painel
+// for mais alto que a tela (ex.: zoom), ele é percorrido antes de passar ao próximo.
 function updateTravel() {
   frame = 0;
-  if (!document.documentElement.classList.contains("js-horizontal")) return;
-  const rect = journey.getBoundingClientRect();
-  const passed = Math.min(Math.max(-rect.top, 0), travel);
-  track.style.transform = `translate3d(${-passed}px, 0, 0)`;
+  if (!isHorizontal()) return;
+
+  const passed = Math.min(Math.max(-journey.getBoundingClientRect().top, 0), travel);
+  let current = 0;
+  while (current < stops.length - 1 && passed >= stops[current + 1].start) current += 1;
+
+  const { start, overflow } = stops[current];
+  const pan = Math.min(passed - start, overflow);
+  let slide = Math.max(0, passed - start - overflow) / panelWidth;
+  // Com movimento reduzido, troca de painel sem deslizar.
+  if (reducedMotion.matches) slide = Math.round(slide);
+
+  track.style.transform = `translate3d(${-(current + slide) * panelWidth}px, 0, 0)`;
+  panels.forEach((panel, index) => {
+    const offset = index < current ? stops[index].overflow : index === current ? pan : 0;
+    panel.style.transform = offset ? `translateY(${-offset}px)` : "";
+  });
+  journeyTop.style.transform = pan ? `translateY(${-pan * (1 - slide)}px)` : "";
   progress.style.transform = `scaleX(${travel ? passed / travel : 0})`;
 }
 
@@ -201,52 +227,65 @@ function scheduleTravel() {
 }
 
 function configureTravel() {
-  const enabled = wideFinePointer.matches && !reducedMotion.matches;
+  const enabled = horizontalLayout.matches;
   document.documentElement.classList.toggle("js-horizontal", enabled);
-  if (enabled) {
-    travel = Math.max(0, track.scrollWidth - window.innerWidth);
-    journey.style.height = `${window.innerHeight + travel}px`;
-    scheduleTravel();
-  } else {
+
+  if (!enabled) {
     travel = 0;
     journey.style.removeProperty("height");
-    track.style.removeProperty("transform");
-    progress.style.removeProperty("transform");
-  }
-}
-
-track.addEventListener("wheel", (event) => {
-  if (
-    !finePointer.matches ||
-    document.documentElement.classList.contains("js-horizontal") ||
-    event.deltaY === 0 ||
-    event.deltaX !== 0
-  ) {
+    for (const element of [track, journeyTop, progress, ...panels]) {
+      element.style.removeProperty("transform");
+    }
     return;
   }
 
-  const maxScroll = track.scrollWidth - track.clientWidth;
-  const deltaMultiplier =
-    event.deltaMode === 1
-      ? 16
-      : event.deltaMode === 2
-        ? track.clientHeight
-        : 1;
-  const delta = event.deltaY * deltaMultiplier;
-  const canScroll =
-    delta > 0 ? track.scrollLeft < maxScroll : track.scrollLeft > 0;
+  track.scrollLeft = 0;
+  panelWidth = journeySticky.clientWidth;
+  const viewportHeight = journeySticky.clientHeight;
+  let start = 0;
+  stops = panels.map((panel) => {
+    const stop = { start, overflow: Math.max(0, panel.offsetHeight - viewportHeight) };
+    start += stop.overflow + panelWidth;
+    return stop;
+  });
+  travel = start - panelWidth;
+  journey.style.height = `${viewportHeight + travel}px`;
+  scheduleTravel();
+}
 
-  if (!canScroll) return;
-
+// Gesto lateral do trackpad (ou Shift + roda) também avança os painéis.
+journeySticky.addEventListener("wheel", (event) => {
+  if (!isHorizontal() || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
   event.preventDefault();
-  track.scrollLeft += delta;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? panelWidth : 1;
+  window.scrollBy({ top: event.deltaX * unit, behavior: "instant" });
 }, { passive: false });
 
+// Navegação por teclado: traz para a tela o painel do elemento focado.
+track.addEventListener("focusin", (event) => {
+  if (!isHorizontal() || !event.target.matches(":focus-visible")) return;
+  const index = panels.indexOf(event.target.closest(".panel"));
+  if (index < 0) return;
+
+  const { start, overflow } = stops[index];
+  const panelTop = panels[index].getBoundingClientRect().top;
+  const target = event.target.getBoundingClientRect();
+  const centered = target.top - panelTop + target.height / 2 - journeySticky.clientHeight / 2;
+  const pan = Math.min(Math.max(centered, 0), overflow);
+  window.scrollTo({
+    top: journey.getBoundingClientRect().top + window.scrollY + start + pan,
+    behavior: "instant",
+  });
+});
+
 window.addEventListener("scroll", scheduleTravel, { passive: true });
-window.addEventListener("resize", configureTravel, { passive: true });
 window.addEventListener("pageshow", configureTravel);
-wideFinePointer.addEventListener("change", configureTravel);
-reducedMotion.addEventListener("change", configureTravel);
+horizontalLayout.addEventListener("change", configureTravel);
+reducedMotion.addEventListener("change", scheduleTravel);
+
+// Recalcula quando a janela, a fonte ou o idioma alteram o tamanho dos painéis.
+const sizeObserver = new ResizeObserver(configureTravel);
+[journeySticky, ...panels].forEach((element) => sizeObserver.observe(element));
 
 document.querySelector(".footer-top")?.addEventListener("click", () => {
   window.scrollTo({

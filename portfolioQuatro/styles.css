@@ -136,10 +136,54 @@ h2,
     transform: translateY(0);
   }
 }
-/* JS enhances wide, fine-pointer screens with vertical-to-horizontal travel. */
-.js-horizontal .journey-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}.js-horizontal .track{flex:1;overflow:visible;scroll-snap-type:none;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.js-horizontal .panel{flex-basis:100vw;min-height:0;height:100%;scroll-snap-align:none;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}.js-horizontal .journey-progress{position:absolute;bottom:0;left:0;right:0;display:block;height:2px;background:rgba(159,190,216,.12);will-change:transform}.js-horizontal .journey-progress span{display:block;width:100%;height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left center;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* Telas médias e grandes com mouse: a rolagem da página move os painéis na horizontal (main.js). */
+.js-horizontal .journey-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.js-horizontal .track {
+  flex: 1;
+  align-items: flex-start;
+  min-height: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.js-horizontal .panel {
+  flex-basis: 100%;
+  padding-top: 7rem;
+  scroll-snap-align: none;
+}
+
+.js-horizontal .journey-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  height: 2px;
+  background: rgba(159, 190, 216, .12);
+}
+
+.js-horizontal .journey-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
 @media(max-width:1200px){.python-mark-canvas{transform:translate(-50%,-50%) scale(2.45)}}@media(min-width:701px) and (max-width:900px){.python-mark-canvas{transform:translate(-50%,-50%) scale(2.3)}}@media(max-width:900px){.hero-inner{grid-template-columns:minmax(250px,.8fr) minmax(320px,1fr);width:calc(100% - 8vw)}.mark-scene{min-height:350px}.project-card{flex-basis:calc((100% - .75rem)/2);min-height:170px}.projects-heading{align-items:start;flex-direction:column;gap:.6rem}.projects-heading .body-copy{max-width:470px}.footer-copyright{justify-self:start}}
-@media(max-width:700px),(pointer:coarse){.hero-inner{grid-template-columns:1fr;align-content:center;gap:.4rem;width:calc(100% - 3rem);padding:4rem 0 5rem}.mark-scene{min-height:clamp(210px,37vh,300px)}.python-mark{width:clamp(170px,48vw,230px)}.python-mark-canvas{transform:translate(-50%,-50%) scale(2.05)}.aura{width:min(72vw,300px)}.current{width:min(340px,100%)}.hero-copy{padding:0}.eyebrow{margin-bottom:1.2rem;font-size:.59rem}.hero h1{font-size:clamp(3.8rem,16vw,6rem)}.hero-intro{max-width:360px;margin:1.2rem 0}.hero-index{right:1.5rem;bottom:1.8rem}.project-card{flex-basis:100%}.journey-sticky{height:auto}.journey-top{position:relative;top:auto;left:auto;right:auto;padding:1.2rem 1.5rem}.journey-hint{font-size:0}.journey-hint b{font-size:1rem}.track{flex-direction:column;overflow:visible;scroll-snap-type:none}.panel{flex-basis:auto;min-height:82svh;padding:6rem 1.5rem 5rem}.panel-kicker{top:4.3rem;left:1.5rem;right:1.5rem}.intro-content{margin:0}.intro-content h2{font-size:clamp(2.65rem,11vw,4.3rem)}.projects-heading h2{font-size:clamp(2.5rem,10vw,4rem)}.project-card{padding:1.15rem .85rem;min-height:175px}.project-card h3{font-size:1rem}.project-card p{font-size:.72rem}.panel-foot{left:1.5rem;right:1.5rem}.credentials-content h2{font-size:clamp(3rem,12vw,4.5rem)}.footer{grid-template-columns:1fr;justify-items:center;gap:1.25rem;padding:2rem 1.5rem}.footer-copyright{justify-self:start}.footer-socials{justify-self:center;flex-wrap:wrap}.panel-kicker,.section-label,h2,.body-copy,.topic-list,.project-card,.semester-project-card,.project-link,.cert-card,.panel-foot{--anim-duration:600ms}}
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px){.hero-inner{grid-template-columns:1fr;align-content:center;gap:.4rem;width:calc(100% - 3rem);padding:4rem 0 5rem}.mark-scene{min-height:clamp(210px,37vh,300px)}.python-mark{width:clamp(170px,48vw,230px)}.python-mark-canvas{transform:translate(-50%,-50%) scale(2.05)}.aura{width:min(72vw,300px)}.current{width:min(340px,100%)}.hero-copy{padding:0}.eyebrow{margin-bottom:1.2rem;font-size:.59rem}.hero h1{font-size:clamp(3.8rem,16vw,6rem)}.hero-intro{max-width:360px;margin:1.2rem 0}.hero-index{right:1.5rem;bottom:1.8rem}.project-card{flex-basis:100%}.journey-sticky{height:auto}.journey-top{position:relative;top:auto;left:auto;right:auto;padding:1.2rem 1.5rem}.journey-hint{font-size:0}.journey-hint b{font-size:1rem}.track{flex-direction:column;overflow:visible;scroll-snap-type:none}.panel{flex-basis:auto;min-height:82svh;padding:6rem 1.5rem 5rem}.panel-kicker{top:4.3rem;left:1.5rem;right:1.5rem}.intro-content{margin:0}.intro-content h2{font-size:clamp(2.65rem,11vw,4.3rem)}.projects-heading h2{font-size:clamp(2.5rem,10vw,4rem)}.project-card{padding:1.15rem .85rem;min-height:175px}.project-card h3{font-size:1rem}.project-card p{font-size:.72rem}.panel-foot{left:1.5rem;right:1.5rem}.credentials-content h2{font-size:clamp(3rem,12vw,4.5rem)}.footer{grid-template-columns:1fr;justify-items:center;gap:1.25rem;padding:2rem 1.5rem}.footer-copyright{justify-self:start}.footer-socials{justify-self:center;flex-wrap:wrap}.panel-kicker,.section-label,h2,.body-copy,.topic-list,.project-card,.semester-project-card,.project-link,.cert-card,.panel-foot{--anim-duration:600ms}}
 @media(max-width:380px){.hero-inner{width:calc(100% - 2.4rem)}.panel{padding-left:1.2rem;padding-right:1.2rem}.panel-kicker,.panel-foot{left:1.2rem;right:1.2rem}.topic-list{gap:.4rem}.topic-list span{font-size:.67rem}.project-card{min-height:190px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-horizontal .track{will-change:auto}.snake-blue,.snake-yellow{animation:none!important;transform:none!important}.panel-kicker,.section-label,h2,.body-copy,.topic-list,.project-card,.semester-project-card,.project-link,.cert-card,.panel-foot,.eyebrow,.hero h1,.hero-intro,.scroll-cue{opacity:1;transform:none;transition:none;animation:none}.panel.is-visible .panel-kicker,.panel.is-visible .section-label,.panel.is-visible h2,.panel.is-visible .body-copy,.panel.is-visible .topic-list,.panel.is-visible .project-card,.panel.is-visible .semester-project-card,.panel.is-visible .project-link,.panel.is-visible .cert-card,.panel.is-visible .panel-foot{transition-delay:0ms}.panel.is-leaving{opacity:1}}
 
@@ -392,7 +436,7 @@ h2,
   }
 }
 
-@media (max-width: 700px), (pointer: coarse) {
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px) {
   .credentials-content h2 {
     font-size: 2.8rem;
   }
@@ -479,7 +523,7 @@ h2,
 .semester-project-technologies li{padding:.35rem .5rem;border:1px solid var(--line);color:#c4d2df;font:500 .58rem/1.4 var(--mono)}
 .semester-project-link{align-self:flex-start;margin-top:1.2rem;padding-top:0;color:var(--cyan);font:500 .65rem/1.5 var(--mono);text-decoration:none;transition:color var(--duration) var(--ease),opacity var(--duration) var(--ease)}.semester-project-link:hover{text-decoration:none;opacity:.8}
 @media(max-width:900px){.semester-project-card{min-height:270px;padding:1.15rem}}
-@media(max-width:700px),(pointer:coarse){.showcase-content .projects-heading{gap:.25rem;margin-bottom:1.2rem}.showcase-content .projects-heading .body-copy{max-width:unset;margin:.55rem 0 0}.semester-project-grid{grid-template-columns:1fr;gap:.6rem}.semester-project-card{min-height:0;padding:.85rem 1rem}.semester-project-card h3{margin:0 0 .35rem;font-size:1rem}.semester-project-card p{margin:0 0 .85rem;font-size:.72rem;line-height:1.5}.semester-project-technologies{gap:.35rem;margin:auto 0 0}.semester-project-technologies li{padding:.3rem .4rem;font-size:.56rem}.semester-project-link{margin-top:.65rem;padding-top:0}}
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px){.showcase-content .projects-heading{gap:.25rem;margin-bottom:1.2rem}.showcase-content .projects-heading .body-copy{max-width:unset;margin:.55rem 0 0}.semester-project-grid{grid-template-columns:1fr;gap:.6rem}.semester-project-card{min-height:0;padding:.85rem 1rem}.semester-project-card h3{margin:0 0 .35rem;font-size:1rem}.semester-project-card p{margin:0 0 .85rem;font-size:.72rem;line-height:1.5}.semester-project-technologies{gap:.35rem;margin:auto 0 0}.semester-project-technologies li{padding:.3rem .4rem;font-size:.56rem}.semester-project-link{margin-top:.65rem;padding-top:0}}
 @media(prefers-reduced-motion:reduce){.semester-project-card{transition:none}}
 
 /* ============================================================
@@ -1087,7 +1131,7 @@ h2,
   .cert-card--ticket { grid-column: 1 / -1; grid-row: 2; width: min(440px,100%); justify-self: center; }
 }
 
-@media (max-width:700px),(pointer:coarse) {
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px) {
   .credentials-content h2 { font-size: 2.8rem; }
   .credentials-panel { justify-content: flex-start; min-height: 0; padding-top: 6rem; padding-bottom: 6rem; }
   .cert-editorial-grid { grid-template-columns: minmax(0,1fr); gap: 1.35rem; padding: 1.5rem 0 1rem; }
@@ -1115,7 +1159,7 @@ h2,
 .cert-card--ticket .cert-link-text { color: #29241e; }
 .cert-card--ticket .cert-link-arrow { stroke: #29241e; }
 
-@media (max-width: 700px), (pointer: coarse) {
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px) {
   .hero .back-link {
     top: max(1rem, env(safe-area-inset-top));
     right: max(1rem, env(safe-area-inset-right));
@@ -1133,7 +1177,7 @@ h2,
 .cert-card--sticky { transform: translateY(-10px) rotate(1.8deg); }
 .cert-card--ticket { transform: translateY(8px) rotate(-1.3deg); }
 
-@media (max-width: 700px), (pointer: coarse) {
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px) {
   .cert-editorial-grid { gap: 1.5rem; }
   .cert-card--torn { transform: translateY(4px) rotate(-1deg); }
   .cert-card--sticky { transform: translateY(-4px) rotate(1deg); }
@@ -1173,7 +1217,7 @@ h2,
   }
 }
 
-@media (max-width: 700px), (pointer: coarse) {
+@media (max-width: 700px), (pointer: coarse) and (max-height: 599px) {
   .footer {
     grid-template-columns: minmax(0, 1fr) 2.75rem;
     justify-items: stretch;
@@ -1296,4 +1340,34 @@ h2,
     min-height: 44px;
     padding: .7rem;
   }
+}
+
+/* Telas baixas (notebooks): compacta os painéis para caberem sem corte. */
+@media (max-height: 820px) {
+  .js-horizontal .journey-top { top: 1rem; }
+  .js-horizontal .panel { padding-top: 4.6rem; padding-bottom: 3.2rem; }
+  .js-horizontal .panel-kicker { top: 2.7rem; }
+  .js-horizontal .panel-foot { bottom: 1.2rem; }
+  .js-horizontal .section-label { margin-bottom: .6rem; }
+
+  .js-horizontal .projects-heading { margin-bottom: 1.2rem; }
+  .js-horizontal .projects-heading h2 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); }
+  .js-horizontal .projects-heading .body-copy { max-width: 520px; font-size: .84rem; line-height: 1.6; }
+
+  .js-horizontal .project-card { min-height: 165px; padding: 1rem; }
+  .js-horizontal .project-card h3 { margin: 0 0 .5rem; }
+
+  .js-horizontal .semester-project-card { padding: 1.15rem; }
+  .js-horizontal .semester-project-card h3 { font-size: 1.08rem; }
+  .js-horizontal .semester-project-card p { margin-bottom: .9rem; line-height: 1.55; }
+  .js-horizontal .semester-project-link { margin-top: .7rem; }
+
+  .js-horizontal .credentials-content h2 { font-size: 2.5rem; }
+  .js-horizontal .cert-editorial-grid { padding: 1rem 0; }
+  .js-horizontal .cert-card { min-height: 265px; padding: 1.15rem; }
+}
+
+/* Cartões estreitos: o título não invade o selo numerado. */
+@media (max-width: 1000px) {
+  .cert-title { max-width: min(14ch, calc(100% - 4.1rem)); }
 }
