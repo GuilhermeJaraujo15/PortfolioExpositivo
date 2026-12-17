@@ -193,6 +193,8 @@ let travel = 0;
 let panelWidth = 0;
 // Para cada painel: onde ele começa na rolagem e quanto excede a altura da tela.
 let stops = [];
+// Última posição exibida, para mantê-la quando os tamanhos mudarem.
+let view = null;
 
 const isHorizontal = () =>
   document.documentElement.classList.contains("js-horizontal");
@@ -210,6 +212,7 @@ function updateTravel() {
   const { start, overflow } = stops[current];
   const pan = Math.min(passed - start, overflow);
   let slide = Math.max(0, passed - start - overflow) / panelWidth;
+  view = passed > 0 && passed < travel ? { current, pan, slide } : null;
   // Com movimento reduzido, troca de painel sem deslizar.
   if (reducedMotion.matches) slide = Math.round(slide);
 
@@ -240,6 +243,7 @@ function configureTravel() {
   }
 
   track.scrollLeft = 0;
+  const previousLayout = JSON.stringify([panelWidth, stops]);
   panelWidth = journeySticky.clientWidth;
   const viewportHeight = journeySticky.clientHeight;
   let start = 0;
@@ -250,6 +254,17 @@ function configureTravel() {
   });
   travel = start - panelWidth;
   journey.style.height = `${viewportHeight + travel}px`;
+
+  // Trocar o idioma ou redimensionar a janela não tira o visitante do painel atual.
+  if (view && JSON.stringify([panelWidth, stops]) !== previousLayout) {
+    const stop = stops[view.current];
+    const pan = view.slide ? stop.overflow : Math.min(view.pan, stop.overflow);
+    window.scrollTo({
+      top: journey.getBoundingClientRect().top + window.scrollY
+        + stop.start + pan + view.slide * panelWidth,
+      behavior: "instant",
+    });
+  }
   scheduleTravel();
 }
 
@@ -286,6 +301,13 @@ reducedMotion.addEventListener("change", scheduleTravel);
 // Recalcula quando a janela, a fonte ou o idioma alteram o tamanho dos painéis.
 const sizeObserver = new ResizeObserver(configureTravel);
 [journeySticky, ...panels].forEach((element) => sizeObserver.observe(element));
+
+// Destaca o botão de idioma enquanto ele está separado do link de retorno.
+const languageToggle = document.querySelector("#language-toggle");
+new IntersectionObserver(
+  ([entry]) => languageToggle.classList.toggle("is-floating", entry.intersectionRatio < 0.99),
+  { threshold: 0.99 },
+).observe(document.querySelector(".hero-actions"));
 
 document.querySelector(".footer-top")?.addEventListener("click", () => {
   window.scrollTo({

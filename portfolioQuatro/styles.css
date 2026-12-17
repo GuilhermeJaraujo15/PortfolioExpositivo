@@ -1256,89 +1256,94 @@ h2,
   }
 }
 
+/* Voltar + idioma. O botão de idioma é fixo na mesma posição em que fica encaixado
+   ao lado do link: ao rolar, só o link sai; ao voltar ao topo, os dois se reencontram. */
+:root {
+  --actions-top: 1.5rem;
+  --actions-right: clamp(1.5rem, 6vw, 6rem);
+  --actions-height: 2.875rem;
+  --toggle-width: 3rem;
+}
+
+/* Mantém o botão acima dos painéis. */
+.hero { z-index: 1; }
+.journey { isolation: isolate; }
+
 .hero-actions {
   position: absolute;
   z-index: 4;
-  top: 1.5rem;
-  right: clamp(1.5rem, 6vw, 6rem);
-  display: inline-flex;
-  align-items: stretch;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: rgba(7, 17, 28, .55);
+  top: var(--actions-top);
+  right: var(--actions-right);
+  display: flex;
+  height: var(--actions-height);
+  padding-right: calc(var(--toggle-width) - 1px);
 }
 
 .hero-actions .back-link {
   position: static;
-  top: auto;
-  right: auto;
   max-width: none;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  border-radius: 2px 0 0 2px;
 }
 
 .hero-actions .back-link:hover {
-  border-color: transparent;
-  background: rgba(16, 35, 56, .8);
+  border-color: var(--line);
 }
 
 .language-toggle {
+  position: fixed;
+  top: var(--actions-top);
+  right: var(--actions-right);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 3rem;
-  padding: .68rem .8rem;
-  border: 0;
-  border-left: 1px solid var(--line);
-  background: transparent;
+  width: var(--toggle-width);
+  height: var(--actions-height);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0 2px 2px 0;
+  background: rgba(7, 17, 28, .55);
   color: #d6e4ef;
   font: 600 .72rem/1 var(--mono);
   cursor: pointer;
-  transition: background var(--duration), color var(--duration);
+  transition: background var(--duration), color var(--duration),
+              border-color var(--duration), border-radius var(--duration) var(--ease),
+              box-shadow var(--duration);
+}
+
+.language-toggle.is-floating {
+  border-color: rgba(159, 190, 216, .36);
+  border-radius: 2px;
+  background: rgba(11, 25, 40, .94);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .38);
 }
 
 .language-toggle:hover {
-  background: rgba(16, 35, 56, .8);
+  background: rgb(16, 35, 56);
   color: var(--cyan);
 }
 
 .language-toggle:focus-visible {
-  position: relative;
-  z-index: 1;
   outline-offset: -3px;
 }
 
 @media (max-width: 700px) {
+  :root {
+    --actions-top: max(1rem, env(safe-area-inset-top));
+    --actions-right: max(1rem, env(safe-area-inset-right));
+  }
+
   .hero-actions {
-    top: max(1rem, env(safe-area-inset-top));
-    right: max(1rem, env(safe-area-inset-right));
     left: max(1rem, env(safe-area-inset-left));
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 3rem;
-    width: auto;
-    max-width: none;
   }
 
   .hero-actions .back-link {
-    display: inline-flex;
-    align-items: center;
+    flex: 1;
     justify-content: center;
-    width: 100%;
-    min-height: 44px;
     padding: .7rem .35rem;
     gap: .4rem;
     font-size: clamp(.62rem, 3.2vw, .72rem);
     line-height: 1.35;
     white-space: nowrap;
-  }
-
-  .language-toggle {
-    width: 3rem;
-    min-width: 3rem;
-    min-height: 44px;
-    padding: .7rem;
   }
 }
 
@@ -1346,7 +1351,8 @@ h2,
 @media (max-height: 820px) {
   .js-horizontal .journey-top { top: 1rem; }
   .js-horizontal .panel { padding-top: 4.6rem; padding-bottom: 3.2rem; }
-  .js-horizontal .panel-kicker { top: 2.7rem; }
+  /* Deixa livre o canto do botão de idioma, que fica na mesma linha. */
+  .js-horizontal .panel-kicker { top: 2.7rem; right: calc(var(--actions-right) + var(--toggle-width) + 1.25rem); }
   .js-horizontal .panel-foot { bottom: 1.2rem; }
   .js-horizontal .section-label { margin-bottom: .6rem; }
 
